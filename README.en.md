@@ -1,5 +1,6 @@
 # TG Bot Security Auditor
 
+[![downloads](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/KunKun24/dsh-plugin-stats/main/badges/tg-bot-security-auditor.json)](https://github.com/KunKun24/dsh-plugin-stats)
 <p align="center">
   <img alt="DSH plugin" src="https://img.shields.io/badge/DSH-plugin-4cc9f0?style=flat-square">
   <img alt="Version" src="https://img.shields.io/badge/version-2.1.0-35d0ba?style=flat-square">
