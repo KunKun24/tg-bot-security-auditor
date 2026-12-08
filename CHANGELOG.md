@@ -1,3 +1,7 @@
+## 2.2.0
+
+- 新增「误报控制」（可达性/可控输入/缺失校验三关）与「报告结构」规范
+
 # Changelog
 
 本文件记录本 skill 的变更。版本遵循 [Semantic Versioning](https://semver.org/lang/zh-CN/)。

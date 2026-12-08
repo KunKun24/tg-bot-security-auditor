@@ -1,7 +1,7 @@
 ---
 name: tg-bot-security-auditor
 description: Read-only security, authorization and business-logic audit of Telegram Bot repositories in any language (Python, Node.js, PHP, Go, Java/Kotlin, Rust, C#, Ruby). Use when asked to audit, review, security-check or report on a TG bot, its webhook backend, payment flow or Mini App, or to re-audit after fixes. Produces file/line-anchored findings with severity, confidence and reproducible evidence; never modifies the project.
-version: 2.1.0
+version: 2.2.0
 license: MIT
 ---
 
@@ -104,6 +104,23 @@ verification: static path + unit fixture with two user IDs
 ```
 
 Smallest useful excerpt only; redact secrets and personal data; never paste whole files.
+
+## False-positive control
+
+Before a finding is reported, all three checks must pass:
+
+1. **Reachability** — a real route reaches the sink: which handler/endpoint, which user action, which role.
+2. **Attacker-controlled input** — name the exact field (`callback_query.data`, `initData`, `chat_id`, a header) and show that a non-owner can set it.
+3. **Missing control** — quote the line where the check should be and prove it is absent (not merely elsewhere in the stack).
+
+If any check fails, downgrade to `status: SUSPECT` with the missing check named, or drop it. Never inflate severity because a pattern "looks dangerous"; framework defaults, upstream filtering, and DB constraints are common false-positive sources and must be ruled out explicitly.
+
+## Report shape
+
+- Lead with the three-sentence conclusion: what is at risk, how bad, what to fix first.
+- Findings sorted by priority (P0→P3), one section each: `id`/title, severity+priority, affected user, one-line root cause, reproduction steps, evidence (`path:lines` + command), impact, remediation, verification.
+- End with a short table: id → severity → status (CONFIRMED/SUSPECT) → owner → suggested deadline.
+- No whole-file dumps, no secrets, no personal data.
 
 ## Telegram baseline
 

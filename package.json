@@ -1,6 +1,6 @@
 {
   "name": "tg-bot-security-auditor",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "description": "Read-only security, authorization and business-logic audit skill for Telegram Bot repositories, packaged for DeepSeek Harness (DSH).",
   "type": "module",
   "main": "index.js",
